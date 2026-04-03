@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Golf Scorecard</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="scorecard-page">
+
+  <header class="scorecard-header">
+    <div class="header-left">
+      <span class="golf-icon-sm">⛳</span>
+      <h1 id="game-title">Loading...</h1>
+    </div>
+    <div class="header-right">
+      <div class="share-block">
+        <span class="share-label">Game Code:</span>
+        <span id="game-code-display" class="game-code"></span>
+        <button id="copy-link-btn" class="btn btn-sm">Copy Link</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="rejoin-banner" class="rejoin-banner hidden">
+    <span>You're viewing as a spectator.</span>
+    <button id="rejoin-btn" class="btn btn-sm btn-accent">Join as a Team</button>
+  </div>
+
+  <div id="loading-state" class="loading-state">Loading scorecard...</div>
+  <div id="error-state" class="error-state hidden">Could not load game. <a href="/">Go back</a></div>
+
+  <div id="scorecard-wrap" class="scorecard-wrap hidden">
+    <div class="table-scroll">
+      <table id="scorecard-table" class="scorecard-table">
+        <thead>
+          <tr id="header-row">
+            <th class="col-team">Team</th>
+            <!-- hole headers injected by JS -->
+            <th class="col-total">Total</th>
+            <th class="col-par">+/- Par</th>
+          </tr>
+        </thead>
+        <tbody id="scorecard-body">
+          <!-- par row + team rows injected by JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <div class="scorecard-footer">
+      <a href="/" class="btn btn-sm btn-ghost">⬅ Home</a>
+      <span class="live-indicator"><span class="live-dot"></span> Live</span>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/scorecard.js"></script>
+</body>
+</html>

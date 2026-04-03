@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Golf Scorecard</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body class="landing-page">
+
+  <div class="landing-container">
+    <div class="landing-header">
+      <div class="golf-icon">⛳</div>
+      <h1>Golf Scorecard</h1>
+      <p>Track your round live with your group</p>
+    </div>
+
+    <!-- Join existing game (shown when ?join=CODE in URL) -->
+    <div id="join-panel" class="card hidden">
+      <h2>Join Game</h2>
+      <p class="card-subtitle">You've been invited to join <strong id="join-game-name">a game</strong></p>
+      <div class="form-group">
+        <label for="join-team-name">Your Team Name</label>
+        <input type="text" id="join-team-name" placeholder="e.g. Team Eagle" maxlength="30" autocomplete="off" />
+      </div>
+      <div class="form-group">
+        <label for="join-group-name">Group Name <span class="optional">(optional)</span></label>
+        <input type="text" id="join-group-name" placeholder="e.g. Group 1" maxlength="30" autocomplete="off" />
+        <small>Put teams that play together in the same group</small>
+      </div>
+      <button id="join-btn" class="btn btn-primary">Join Game</button>
+      <div id="join-error" class="error-msg hidden"></div>
+      <hr />
+      <p class="or-divider">Or create your own game</p>
+    </div>
+
+    <!-- Tab switcher (shown on homepage) -->
+    <div id="tab-bar" class="tab-bar hidden">
+      <button class="tab-btn active" data-tab="create">Create Game</button>
+      <button class="tab-btn" data-tab="join-code">Join by Code</button>
+    </div>
+
+    <!-- Create game panel -->
+    <div id="create-panel" class="card tab-content" data-panel="create">
+      <h2>Create New Game</h2>
+      <div class="form-group">
+        <label for="game-name">Game Name</label>
+        <input type="text" id="game-name" placeholder="e.g. Saturday Round" maxlength="50" autocomplete="off" />
+      </div>
+
+      <div class="form-group">
+        <label>Par per Hole <span class="par-total">Total: <strong id="par-total">72</strong></span></label>
+        <div class="par-grid">
+          <div class="par-row">
+            <span class="par-row-label">Front 9</span>
+            <div class="par-inputs" id="par-front"></div>
+          </div>
+          <div class="par-row">
+            <span class="par-row-label">Back 9</span>
+            <div class="par-inputs" id="par-back"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="create-team-name">Your Team Name</label>
+        <input type="text" id="create-team-name" placeholder="e.g. Team Eagle" maxlength="30" autocomplete="off" />
+      </div>
+      <div class="form-group">
+        <label for="create-group-name">Group Name <span class="optional">(optional)</span></label>
+        <input type="text" id="create-group-name" placeholder="e.g. Group 1" maxlength="30" autocomplete="off" />
+        <small>Put teams that play together in the same group</small>
+      </div>
+
+      <button id="create-btn" class="btn btn-primary">Create Game</button>
+      <div id="create-error" class="error-msg hidden"></div>
+    </div>
+
+    <!-- Join by code panel -->
+    <div id="join-code-panel" class="card tab-content hidden" data-panel="join-code">
+      <h2>Join by Code</h2>
+      <div class="form-group">
+        <label for="game-code-input">Game Code</label>
+        <input type="text" id="game-code-input" placeholder="e.g. GX7K2A" maxlength="6"
+               autocomplete="off" style="text-transform:uppercase;letter-spacing:0.2em" />
+      </div>
+      <div class="form-group">
+        <label for="code-team-name">Your Team Name</label>
+        <input type="text" id="code-team-name" placeholder="e.g. Team Eagle" maxlength="30" autocomplete="off" />
+      </div>
+      <div class="form-group">
+        <label for="code-group-name">Group Name <span class="optional">(optional)</span></label>
+        <input type="text" id="code-group-name" placeholder="e.g. Group 1" maxlength="30" autocomplete="off" />
+      </div>
+      <button id="join-code-btn" class="btn btn-primary">Join Game</button>
+      <div id="join-code-error" class="error-msg hidden"></div>
+    </div>
+
+  </div>
+
+  <script src="/js/index.js"></script>
+</body>
+</html>
